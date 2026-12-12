@@ -119,7 +119,8 @@ import type {
   ExpandMutations,
 } from "@/types/custom-types";
 import type { ChannelResponse } from "@/types/pocketbase-types";
-import { useModal, useToast, type TableFieldRaw } from "bootstrap-vue-next";
+import { useToast } from "@/composeables/useToast";
+import { useModal, type TableFieldRaw } from "bootstrap-vue-next";
 import { onMounted, ref } from "vue";
 
 // Modals

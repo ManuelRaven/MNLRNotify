@@ -4,7 +4,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/pocketbase/pocketbase"
+	"ganigeorgiev.com/pocketbase/pocketbase"
 )
 
 // application holds the core application state and configuration.

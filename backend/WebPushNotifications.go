@@ -4,9 +4,9 @@ import (
 	"encoding/json"
 	"net/http"
 
+	"ganigeorgiev.com/pocketbase/pocketbase/apis"
+	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	"github.com/SherClockHolmes/webpush-go"
-	"github.com/pocketbase/pocketbase/apis"
-	"github.com/pocketbase/pocketbase/core"
 )
 
 func (app *application) useWebPushNotifications() {

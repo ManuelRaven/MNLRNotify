@@ -1,6 +1,6 @@
 package main
 
-import "github.com/pocketbase/pocketbase/core"
+import "ganigeorgiev.com/pocketbase/pocketbase/core"
 
 func (app *application) useSetOwner() {
 	// fires for every record

@@ -2,9 +2,11 @@ package main
 
 import (
 	"encoding/json"
+	"strings"
 
-	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/core"
+	"ganigeorgiev.com/pocketbase/dbx"
+	"ganigeorgiev.com/pocketbase/pocketbase/apis"
+	"ganigeorgiev.com/pocketbase/pocketbase/core"
 )
 
 // Add problem response type for error handling
@@ -33,19 +35,15 @@ func (app *application) useGotifyEndpoint() {
 				return json.NewEncoder(re.Response).Encode(problem)
 			}
 
-			// Hello World
-			tokenHeader := re.Request.Header.Get("X-Gotify-Key")
-			tokenQuery := re.Request.URL.Query().Get("token")
-			BearerToken := re.Request.Header.Get("Authorization")
-
-			token := ""
-			if tokenHeader != "" {
-				token = tokenHeader
-			} else if tokenQuery != "" {
-				token = tokenQuery
-			} else if BearerToken != "" {
-				// Remove "Bearer " prefix
-				token = BearerToken[7:]
+			token := re.Request.Header.Get("X-Gotify-Key")
+			if token == "" {
+				token = re.Request.URL.Query().Get("token")
+			}
+			if token == "" {
+				auth := strings.Fields(re.Request.Header.Get("Authorization"))
+				if len(auth) == 2 && strings.EqualFold(auth[0], "Bearer") {
+					token = auth[1]
+				}
 			}
 
 			// When token is empty, return 401
@@ -67,7 +65,7 @@ func (app *application) useGotifyEndpoint() {
 			}
 
 			// When reciever is not found, return 404
-			if reciever == nil {
+			if len(reciever) == 0 {
 				return sendProblem(404, "Not Found", "No receiver found for provided token")
 			}
 			messageCollection, err := app.pb.FindCollectionByNameOrId("message")
@@ -81,9 +79,12 @@ func (app *application) useGotifyEndpoint() {
 				// Send message to channel
 				// The message has the fields text and created
 
-				info, err2 := re.RequestInfo()
+				info, err := re.RequestInfo()
+				if err != nil {
+					return sendProblem(400, "Bad Request", "Message is required")
+				}
 				messagedata, ok := info.Body["message"].(string)
-				if err2 != nil || !ok {
+				if !ok {
 					return sendProblem(400, "Bad Request", "Message is required")
 				}
 
@@ -91,7 +92,7 @@ func (app *application) useGotifyEndpoint() {
 				message.Set("text", messagedata)
 				message.Set("channel", channel)
 				message.Set("deliveryState", "pending")
-				err := app.pb.Save(message)
+				err = app.pb.Save(message)
 				if err != nil {
 					return sendProblem(500, "Internal Server Error", "Failed to save message")
 				}
@@ -103,7 +104,7 @@ func (app *application) useGotifyEndpoint() {
 				"success": true,
 				"message": "Messages sent successfully",
 			})
-		})
+		}).Unbind(apis.DefaultRejectUnknownTokenMiddlewareId) // This route authenticates with receiver tokens.
 
 		return se.Next()
 	})

@@ -1,6 +1,6 @@
 package executors
 
-import "github.com/pocketbase/pocketbase"
+import "ganigeorgiev.com/pocketbase/pocketbase"
 
 type MessageExecutorParameters struct {
 	Message string

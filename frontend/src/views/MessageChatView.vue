@@ -92,7 +92,7 @@ import type {
     MessageDeliveryStateOptions,
     MessageResponse,
 } from "@/types/pocketbase-types";
-import { useToast } from "bootstrap-vue-next";
+import { useToast } from "@/composeables/useToast";
 import { nextTick, onMounted, ref } from "vue";
 
 const pb = usePb();

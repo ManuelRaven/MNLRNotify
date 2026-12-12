@@ -40,7 +40,7 @@
 
 <script setup lang="ts">
 import { useAuth } from "@/composeables/useAuth";
-import { useToast } from "bootstrap-vue-next";
+import { useToast } from "@/composeables/useToast";
 import { ClientResponseError, type AuthMethodsList } from "pocketbase";
 import { onMounted, reactive, ref } from "vue";
 import { useRouter } from "vue-router";

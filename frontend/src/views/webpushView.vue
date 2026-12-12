@@ -119,7 +119,7 @@ import type {
     WebpushDeviceRequest,
 } from "@/types/custom-types";
 import type { WebpushDevicesResponse } from "@/types/pocketbase-types";
-import { useToast } from "bootstrap-vue-next";
+import { useToast } from "@/composeables/useToast";
 import { computed, onMounted, ref } from "vue";
 
 const pb = usePb();

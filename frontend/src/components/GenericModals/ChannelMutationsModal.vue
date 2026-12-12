@@ -81,7 +81,7 @@
 <script setup lang="ts">
 import { usePb } from "@/composeables/usePb";
 import type { ChannelMutationsResponse } from "@/types/pocketbase-types";
-import { useToast } from "bootstrap-vue-next";
+import { useToast } from "@/composeables/useToast";
 import { onMounted, ref, watch } from "vue";
 
 const props = defineProps<{
