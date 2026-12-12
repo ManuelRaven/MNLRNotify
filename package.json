@@ -62,7 +62,7 @@
       "@rollup/plugin-terser>terser": "5.51.3",
       "@vue/language-core>minimatch": "11.0.10",
       "baseline-browser-mapping@2": "2.11.0",
-      "brace-expansion@1": "1.1.21",
+      "brace-expansion@1": "5.0.12",
       "brace-expansion@2": "2.1.7",
       "browserslist@4": "4.28.7",
       "cross-spawn@7": "7.1.1",
