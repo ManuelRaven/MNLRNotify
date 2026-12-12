@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"io"
 
-	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/core"
+	"ganigeorgiev.com/pocketbase/dbx"
+	"ganigeorgiev.com/pocketbase/pocketbase/core"
 )
 
 func (app *application) useNtfyEndpoint() {
@@ -54,7 +54,7 @@ func (app *application) useNtfyEndpoint() {
 				return sendProblem(500, "Internal Server Error", "Failed to query receiver")
 			}
 
-			if receiver == nil {
+			if len(receiver) == 0 {
 				return sendProblem(404, "Not Found", "No receiver found for provided token")
 			}
 

@@ -4,7 +4,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/pocketbase/pocketbase/plugins/migratecmd"
+	"ganigeorgiev.com/pocketbase/pocketbase/plugins/migratecmd"
 	_ "mnlr.de/MNLRNotify/migrations"
 )
 

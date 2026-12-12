@@ -8,7 +8,7 @@ import type {
 } from "@/types/pocketbase-types";
 import { Background } from "@vue-flow/background";
 import { useVueFlow, VueFlow } from "@vue-flow/core";
-import { useToast } from "bootstrap-vue-next";
+import { useToast } from "@/composeables/useToast";
 import { onMounted } from "vue";
 
 const pb = usePb();

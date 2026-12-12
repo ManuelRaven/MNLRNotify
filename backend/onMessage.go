@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"log"
 
+	"ganigeorgiev.com/pocketbase/dbx"
+	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	"github.com/SherClockHolmes/webpush-go"
 	"github.com/containrrr/shoutrrr"
-	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/core"
 )
 
 // DeliveryResult represents the result of a message delivery attempt

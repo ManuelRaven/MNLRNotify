@@ -192,7 +192,8 @@ import {
     type RecieverRecord,
     type RecieverResponse,
 } from "@/types/pocketbase-types";
-import { useModal, useToast, type TableFieldRaw } from "bootstrap-vue-next";
+import { useToast } from "@/composeables/useToast";
+import { useModal, type TableFieldRaw } from "bootstrap-vue-next";
 import { onMounted, ref } from "vue";
 
 const showTextResponseModal = ref(false);

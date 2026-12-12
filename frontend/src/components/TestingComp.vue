@@ -44,7 +44,8 @@
 </template>
 
 <script setup lang="ts">
-import { BCard, useToast } from "bootstrap-vue-next";
+import { useToast } from "@/composeables/useToast";
+import { BCard } from "bootstrap-vue-next";
 
 const { show } = useToast();
 </script>

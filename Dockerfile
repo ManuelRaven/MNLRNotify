@@ -1,9 +1,10 @@
 # Build frontend
-FROM node:24-alpine AS builder-frontend
+FROM node:24.24.0-alpine AS builder-frontend
 WORKDIR /app
 
 RUN corepack enable
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY patches ./patches
 RUN pnpm install --frozen-lockfile --ignore-scripts
 
 COPY index.html vite.config.ts tsconfig*.json components.d.ts ./
@@ -13,7 +14,7 @@ COPY backend ./backend
 RUN pnpm run build:client
 
 # Build backend
-FROM golang:1.27-alpine AS builder-go
+FROM golang:1.27.5-alpine AS builder-go
 WORKDIR /app
 
 COPY --from=builder-frontend /app/backend .

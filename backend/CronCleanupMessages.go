@@ -4,7 +4,7 @@ import (
 	"log"
 	"time"
 
-	"github.com/pocketbase/dbx"
+	"ganigeorgiev.com/pocketbase/dbx"
 )
 
 func (app *application) useCronCleanupMessages() {

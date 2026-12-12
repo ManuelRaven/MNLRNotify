@@ -19,16 +19,11 @@
 
 <script setup lang="ts">
 import * as monaco from "monaco-editor";
-// @ts-expect-error MonacoEnvironment is not defined
-import editorWorker from "monaco-editor/esm/vs/editor/editor.worker?worker";
-// @ts-expect-error MonacoEnvironment is not defined
-import cssWorker from "monaco-editor/esm/vs/language/css/css.worker?worker";
-// @ts-expect-error MonacoEnvironment is not defined
-import htmlWorker from "monaco-editor/esm/vs/language/html/html.worker?worker";
-// @ts-expect-error MonacoEnvironment is not defined
-import jsonWorker from "monaco-editor/esm/vs/language/json/json.worker?worker";
-// @ts-expect-error MonacoEnvironment is not defined
-import tsWorker from "monaco-editor/esm/vs/language/typescript/ts.worker?worker";
+import editorWorker from "monaco-editor/editor/editor.worker.js?worker";
+import cssWorker from "monaco-editor/languages/features/css/css.worker.js?worker";
+import htmlWorker from "monaco-editor/languages/features/html/html.worker.js?worker";
+import jsonWorker from "monaco-editor/languages/features/json/json.worker.js?worker";
+import tsWorker from "monaco-editor/languages/features/typescript/ts.worker.js?worker";
 
 self.MonacoEnvironment = {
   getWorker(_, label) {
@@ -53,7 +48,7 @@ self.MonacoEnvironment = {
 import { usePb } from "@/composeables/usePb";
 import type { ChannelMutationsRecord } from "@/types/pocketbase-types";
 import { ChannelMutationsExecutorOptions } from "@/types/pocketbase-types";
-import { useToast } from "bootstrap-vue-next";
+import { useToast } from "@/composeables/useToast";
 
 import {
   Editor as MonacoTreeEditor,

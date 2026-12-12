@@ -130,12 +130,8 @@
 <script setup lang="ts">
 import { usePb } from "@/composeables/usePb";
 import type { KVStoreResponse } from "@/types/pocketbase-types";
-import {
-  BvTriggerableEvent,
-  useModal,
-  useToast,
-  type TableFieldRaw,
-} from "bootstrap-vue-next";
+import { useToast } from "@/composeables/useToast";
+import { BvTriggerableEvent, useModal, type TableFieldRaw } from "bootstrap-vue-next";
 import { onMounted, ref, watch } from "vue";
 
 const pb = usePb();

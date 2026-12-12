@@ -221,7 +221,8 @@ import { usePb } from "@/composeables/usePb";
 import type { ChannelMutationsRequest } from "@/types/custom-types";
 import type { ChannelMutationsRecord } from "@/types/pocketbase-types";
 import { ChannelMutationsExecutorOptions } from "@/types/pocketbase-types";
-import { useModal, useToast, type TableFieldRaw } from "bootstrap-vue-next";
+import { useToast } from "@/composeables/useToast";
+import { useModal, type TableFieldRaw } from "bootstrap-vue-next";
 import { onMounted, ref, watch } from "vue";
 
 const showTextResponseModal = ref(false);

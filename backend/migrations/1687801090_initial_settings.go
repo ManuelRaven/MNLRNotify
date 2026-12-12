@@ -2,8 +2,8 @@
 package migrations
 
 import (
-	"github.com/pocketbase/pocketbase/core"
-	m "github.com/pocketbase/pocketbase/migrations"
+	"ganigeorgiev.com/pocketbase/pocketbase/core"
+	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
 func init() {
@@ -11,7 +11,7 @@ func init() {
 		settings := app.Settings()
 
 		// for all available settings fields you could check
-		// https://github.com/pocketbase/pocketbase/blob/develop/core/settings_model.go#L121-L130
+		// https://ganigeorgiev.com/pocketbase/pocketbase/blob/develop/core/settings_model.go#L121-L130
 		settings.Meta.AppName = "MNLRBase"
 		settings.Logs.MaxDays = 2
 		settings.Logs.LogAuthId = true

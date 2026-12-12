@@ -1,0 +1,11 @@
+diff --git a/esm/vs/base/browser/domSanitize.js b/esm/vs/base/browser/domSanitize.js
+index 20c502413be001528668111286986258b7ad84a8..e9838b2aa5eca6ec468397528b635e312d043277 100644
+--- a/esm/vs/base/browser/domSanitize.js
++++ b/esm/vs/base/browser/domSanitize.js
+@@ -1,4 +1,5 @@
+ import { Schemas } from '../common/network.js';
+ import { reset } from './dom.js';
+ import { createTrustedTypesPolicy } from './trustedTypes.js';
+-import purify from './dompurify/dompurify.js';
++// Use the patched DOMPurify version resolved by the application lockfile.
++import purify from 'dompurify';
