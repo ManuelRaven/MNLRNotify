@@ -33,6 +33,8 @@ github.com/dop251/goja v0.0.0-20261023121931-6ace4dde0b29 h1:8JAAzAe9Mu6h+YqnZ2q
 github.com/dop251/goja v0.0.0-20261023121931-6ace4dde0b29/go.mod h1:Cp9NYOLrEKg/ypIRkUWYXWLuKAyyFGkDmGeJ95Sw0zI=
 github.com/dop251/goja v0.0.0-20261211211448-69b1258aead8 h1:jYAwiqR6N8lB+ioPCd9+o/A0DFGCVmt4K5WocjKloE0=
 github.com/dop251/goja v0.0.0-20261211211448-69b1258aead8/go.mod h1:L1yoLBco9M3b2Gdh1UZHg+BIePeAdV1bwknaLLxAgoc=
+github.com/dop251/goja v0.0.0-20261212133855-a8f0896b366b h1:+vckbU0+p29pt9eg4+C4JcGQKrlGVf/FlNp2Y2FZ00w=
+github.com/dop251/goja v0.0.0-20261212133855-a8f0896b366b/go.mod h1:L1yoLBco9M3b2Gdh1UZHg+BIePeAdV1bwknaLLxAgoc=
 github.com/dustin/go-humanize v1.1.0 h1:dbKTrvD0klcbBV/h4AWJdMuZogJACoMlvWIWZ5b2xWg=
 github.com/dustin/go-humanize v1.1.0/go.mod h1:hc1CvRkJMsgxqjmjMQF3QNRAZBwY8AXBAzKYoSX9sFI=
 github.com/fatih/color v1.19.0 h1:Zp3PiM21/9Ld6FzSKyL5c/BULoe/ONr9KlbYVOfG8+w=
