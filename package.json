@@ -59,7 +59,7 @@
   "pnpm": {
     "overrides": {
       "@rollup/plugin-terser>serialize-javascript": "7.1.5",
-      "@rollup/plugin-terser>terser": "5.51.3",
+      "@rollup/plugin-terser>terser": "5.51.4",
       "@vue/language-core>minimatch": "11.0.10",
       "baseline-browser-mapping@2": "2.11.0",
       "brace-expansion@1": "1.1.21",

@@ -6,7 +6,7 @@ settings:
 
 overrides:
   '@rollup/plugin-terser>serialize-javascript': 7.1.5
-  '@rollup/plugin-terser>terser': 5.51.3
+  '@rollup/plugin-terser>terser': 5.51.4
   '@vue/language-core>minimatch': 11.0.10
   baseline-browser-mapping@2: 2.11.0
   brace-expansion@1: 1.1.21
@@ -2959,6 +2959,11 @@ packages:
     engines: {node: '>=10'}
     hasBin: true
 
+  terser@5.51.4:
+    resolution: {integrity: sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==}
+    engines: {node: '>=10'}
+    hasBin: true
+
   through@2.3.8:
     resolution: {integrity: sha512-w89qg7PI8wAdvX60bMDP+bFoD5Dvhm9oLheFp5O4a2QF0cSBGsBX4qZmadPMvVqlLJBBci+WqGGOAPvcDeNSVg==}
 
@@ -4368,7 +4373,7 @@ snapshots:
     dependencies:
       serialize-javascript: 7.1.5
       smob: 1.6.2
-      terser: 5.51.3
+      terser: 5.51.4
     optionalDependencies:
       rollup: 4.62.0
 
@@ -6332,6 +6337,14 @@ snapshots:
       ps-tree: 1.2.0
 
   terser@5.51.3:
+    dependencies:
+      '@jridgewell/source-map': 0.3.11
+      acorn: 8.17.0
+      commander: 2.20.3
+      source-map-support: 0.5.21
+    optional: true
+
+  terser@5.51.4:
     dependencies:
       '@jridgewell/source-map': 0.3.11
       acorn: 8.17.0
