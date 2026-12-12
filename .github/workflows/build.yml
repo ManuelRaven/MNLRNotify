@@ -72,10 +72,13 @@ jobs:
           docker build --pull -t mnlrnotify:source .
           docker build --pull -t mnlrnotify:release -f Dockerfile.goreleaser "$(dirname "$binary")"
           for image in source release; do
-            container=$(docker run --rm -d -p 127.0.0.1::8090 "mnlrnotify:$image")
+            container=$(docker run -d -p 127.0.0.1::8090 "mnlrnotify:$image")
             trap 'docker rm -f "$container" >/dev/null 2>&1 || true' EXIT
             health="http://$(docker port "$container" 8090/tcp)/api/health"
-            curl --fail --silent --show-error --retry 10 --retry-connrefused "$health"
+            if ! curl --fail --silent --show-error --max-time 3 --retry 10 --retry-delay 1 --retry-all-errors "$health"; then
+              docker inspect --format 'status={{.State.Status}} exit={{.State.ExitCode}}' "$container"
+              exit 1
+            fi
             docker rm -f "$container" >/dev/null
             trap - EXIT
           done
