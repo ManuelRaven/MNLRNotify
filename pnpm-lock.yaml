@@ -42,10 +42,10 @@ importers:
         version: 1.48.2(vue@3.5.43(typescript@5.9.3))
       bootstrap:
         specifier: ^5.3.6
-        version: 5.3.8(@popperjs/core@2.11.8)
+        version: 5.3.9(@popperjs/core@2.11.8)
       bootstrap-vue-next:
         specifier: ^0.46.0
-        version: 0.46.4(@vueuse/core@10.11.1(vue@3.5.43(typescript@5.9.3)))(bootstrap@5.3.8(@popperjs/core@2.11.8))(vue-router@4.6.4(vue@3.5.43(typescript@5.9.3)))(vue@3.5.43(typescript@5.9.3))
+        version: 0.46.4(@vueuse/core@10.11.1(vue@3.5.43(typescript@5.9.3)))(bootstrap@5.3.9(@popperjs/core@2.11.8))(vue-router@4.6.4(vue@3.5.43(typescript@5.9.3)))(vue@3.5.43(typescript@5.9.3))
       bootswatch:
         specifier: ^5.3.6
         version: 5.3.8
@@ -1700,8 +1700,8 @@ packages:
       vue-router:
         optional: true
 
-  bootstrap@5.3.8:
-    resolution: {integrity: sha512-HP1SZDqaLDPwsNiqRqi5NcP0SSXciX2s9E+RyqJIIqGo+vJeN5AJVM98CXmW/Wux0nQ5L7jeWUdplCEf0Ee+tg==}
+  bootstrap@5.3.9:
+    resolution: {integrity: sha512-20cU0rcfw8WdxtVbmfU+xT2EjvVTw9Ror/h1Qvd7DXCujRg8OO9mdBCsmTHdJFf3BuadmBNJtgIuUXsBqSkk/w==}
     peerDependencies:
       '@popperjs/core': ^2.11.8
 
@@ -4923,16 +4923,16 @@ snapshots:
       inherits: 2.0.4
       readable-stream: 3.6.2
 
-  bootstrap-vue-next@0.46.4(@vueuse/core@10.11.1(vue@3.5.43(typescript@5.9.3)))(bootstrap@5.3.8(@popperjs/core@2.11.8))(vue-router@4.6.4(vue@3.5.43(typescript@5.9.3)))(vue@3.5.43(typescript@5.9.3)):
+  bootstrap-vue-next@0.46.4(@vueuse/core@10.11.1(vue@3.5.43(typescript@5.9.3)))(bootstrap@5.3.9(@popperjs/core@2.11.8))(vue-router@4.6.4(vue@3.5.43(typescript@5.9.3)))(vue@3.5.43(typescript@5.9.3)):
     dependencies:
       '@floating-ui/core': 1.8.0
-      bootstrap: 5.3.8(@popperjs/core@2.11.8)
+      bootstrap: 5.3.9(@popperjs/core@2.11.8)
       vue: 3.5.43(typescript@5.9.3)
     optionalDependencies:
       '@vueuse/core': 10.11.1(vue@3.5.43(typescript@5.9.3))
       vue-router: 4.6.4(vue@3.5.43(typescript@5.9.3))
 
-  bootstrap@5.3.8(@popperjs/core@2.11.8):
+  bootstrap@5.3.9(@popperjs/core@2.11.8):
     dependencies:
       '@popperjs/core': 2.11.8
 
