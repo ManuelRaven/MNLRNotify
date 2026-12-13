@@ -8,7 +8,7 @@ overrides:
   '@rollup/plugin-terser>serialize-javascript': 7.1.5
   '@rollup/plugin-terser>terser': 5.51.4
   '@vue/language-core>minimatch': 11.0.13
-  baseline-browser-mapping@2: 2.11.0
+  baseline-browser-mapping@2: 2.11.44
   brace-expansion@1: 1.1.21
   brace-expansion@2: 2.1.7
   browserslist@4: 4.28.7
@@ -1650,8 +1650,8 @@ packages:
   base64-js@1.5.1:
     resolution: {integrity: sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==}
 
-  baseline-browser-mapping@2.11.0:
-    resolution: {integrity: sha512-oCu2wfipvX3AePSgmOuKkIywOu+8n9psz7hXYmk56ghpu3+7KzNIBopaOs4c9BrtdnTtW30unG9GTfHo7EwERQ==}
+  baseline-browser-mapping@2.11.44:
+    resolution: {integrity: sha512-PLpJYAY52EQ4M5wQLvf3P4xUN5YkMKgvSj4blxNwUphH7AqgHzXSscLg1xGVHJp0Q7bWAONvTQ8NjUo3R5ERIw==}
     engines: {node: '>=6.0.0'}
     hasBin: true
 
@@ -4902,7 +4902,7 @@ snapshots:
 
   base64-js@1.5.1: {}
 
-  baseline-browser-mapping@2.11.0: {}
+  baseline-browser-mapping@2.11.44: {}
 
   better-sqlite3@12.11.1:
     dependencies:
@@ -4952,7 +4952,7 @@ snapshots:
 
   browserslist@4.28.7:
     dependencies:
-      baseline-browser-mapping: 2.11.0
+      baseline-browser-mapping: 2.11.44
       caniuse-lite: 1.0.30001806
       electron-to-chromium: 1.5.506
       node-releases: 2.0.51
