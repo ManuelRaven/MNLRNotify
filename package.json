@@ -72,7 +72,7 @@
       "picomatch@4": "4.0.7",
       "sharp": "0.35.6",
       "shell-quote": "1.12.0",
-      "vite>terser": "5.51.3",
+      "vite>terser": "5.51.4",
       "workbox-build>glob": "14.0.6"
     },
     "patchedDependencies": {
