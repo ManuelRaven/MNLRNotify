@@ -73,7 +73,7 @@
       "sharp": "0.35.6",
       "shell-quote": "1.12.0",
       "vite>terser": "5.51.4",
-      "workbox-build>glob": "14.0.6"
+      "workbox-build>glob": "14.0.9"
     },
     "patchedDependencies": {
       "monaco-editor@0.57.0": "patches/monaco-editor@0.57.0.patch"
