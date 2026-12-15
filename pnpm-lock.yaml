@@ -45,7 +45,7 @@ importers:
         version: 5.3.9(@popperjs/core@2.11.8)
       bootstrap-vue-next:
         specifier: ^0.46.0
-        version: 0.46.4(@vueuse/core@10.11.1(vue@3.5.47(typescript@5.9.3)))(bootstrap@5.3.9(@popperjs/core@2.11.8))(vue-router@4.6.4(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3))
+        version: 0.46.4(@vueuse/core@10.11.1(vue@3.5.47(typescript@5.9.3)))(bootstrap@5.3.9(@popperjs/core@2.11.8))(vue-router@4.6.5(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3))
       bootswatch:
         specifier: ^5.3.6
         version: 5.3.8
@@ -66,7 +66,7 @@ importers:
         version: 3.5.47(typescript@5.9.3)
       vue-router:
         specifier: ^4.5.1
-        version: 4.6.4(vue@3.5.47(typescript@5.9.3))
+        version: 4.6.5(vue@3.5.47(typescript@5.9.3))
     devDependencies:
       '@iconify-json/bi':
         specifier: ^1.2.4
@@ -3233,8 +3233,8 @@ packages:
       vue:
         optional: true
 
-  vue-router@4.6.4:
-    resolution: {integrity: sha512-Hz9q5sa33Yhduglwz6g9skT8OBPii+4bFn88w6J+J4MfEo4KRRpmiNG/hHHkdbRFlLBOqxN8y8gf2Fb0MTUgVg==}
+  vue-router@4.6.5:
+    resolution: {integrity: sha512-HBoGqixpB2ej1kI17NotdOatUdKIsi3yfOQ5vhwAhcoHk90+JtwtIy7MEeOqdPi1+npmQVMEu5F+Hvw+3TU48w==}
     peerDependencies:
       vue: ^3.5.0
 
@@ -4864,14 +4864,14 @@ snapshots:
       inherits: 2.0.4
       readable-stream: 3.6.2
 
-  bootstrap-vue-next@0.46.4(@vueuse/core@10.11.1(vue@3.5.47(typescript@5.9.3)))(bootstrap@5.3.9(@popperjs/core@2.11.8))(vue-router@4.6.4(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3)):
+  bootstrap-vue-next@0.46.4(@vueuse/core@10.11.1(vue@3.5.47(typescript@5.9.3)))(bootstrap@5.3.9(@popperjs/core@2.11.8))(vue-router@4.6.5(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3)):
     dependencies:
       '@floating-ui/core': 1.8.0
       bootstrap: 5.3.9(@popperjs/core@2.11.8)
       vue: 3.5.47(typescript@5.9.3)
     optionalDependencies:
       '@vueuse/core': 10.11.1(vue@3.5.47(typescript@5.9.3))
-      vue-router: 4.6.4(vue@3.5.47(typescript@5.9.3))
+      vue-router: 4.6.5(vue@3.5.47(typescript@5.9.3))
 
   bootstrap@5.3.9(@popperjs/core@2.11.8):
     dependencies:
@@ -6596,7 +6596,7 @@ snapshots:
       '@vue/reactivity': 3.5.47
       vue: 3.5.47(typescript@5.9.3)
 
-  vue-router@4.6.4(vue@3.5.47(typescript@5.9.3)):
+  vue-router@4.6.5(vue@3.5.47(typescript@5.9.3)):
     dependencies:
       '@vue/devtools-api': 6.6.4
       vue: 3.5.47(typescript@5.9.3)
