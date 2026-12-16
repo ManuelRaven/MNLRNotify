@@ -67,7 +67,7 @@
       "browserslist@4": "4.29.6",
       "cross-spawn@7": "7.1.2",
       "dompurify": "3.5.1",
-      "fast-uri": "3.1.9",
+      "fast-uri": "4.2.4",
       "monaco-tree-editor>nanoid": "5.1.16",
       "picomatch@4": "4.0.7",
       "sharp": "0.35.6",
