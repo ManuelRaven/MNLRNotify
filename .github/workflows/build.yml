@@ -5,6 +5,19 @@ on:
     branches: [main]
   push:
     tags: ["v*"]
+  schedule:
+    - cron: '17 3 * * *'
+      timezone: Europe/Berlin
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the verified patch (unchecked runs validation only)
+        type: boolean
+        default: false
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'mnlrnotify-release' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -15,14 +28,97 @@ env:
   GORELEASER_VERSION: "v2.20.6"
 
 jobs:
+  plan:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      action: ${{ steps.plan.outputs.action }}
+      base: ${{ steps.plan.outputs.base }}
+      tag: ${{ steps.plan.outputs.tag }}
+      candidate: ${{ steps.candidate.outputs.sha || steps.plan.outputs.base }}
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
+
+      - name: Determine next stable patch
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          releases=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --paginate \
+            --jq '.[] | select(.draft == false and .prerelease == false) | .tag_name')
+          node scripts/plan-nightly-release.mjs "$releases"
+
+      - name: Prepare the version commit
+        id: candidate
+        if: steps.plan.outputs.action == 'prepare'
+        env:
+          TAG: ${{ steps.plan.outputs.tag }}
+          BASE: ${{ steps.plan.outputs.base }}
+        run: |
+          # pnpm-lock.yaml does not store the root package version.
+          npm version "${TAG#v}" --no-git-tag-version --ignore-scripts
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- package.json pnpm-lock.yaml
+          git commit -m "chore(release): $TAG"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          git bundle create "$RUNNER_TEMP/nightly-candidate.bundle" HEAD "^$BASE"
+
+      - name: Save version commit for verification
+        if: steps.plan.outputs.action == 'prepare'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nightly-candidate
+          path: ${{ runner.temp }}/nightly-candidate.bundle
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: true
+
   verify:
+    needs: plan
+    if: >-
+      !cancelled() &&
+      (github.event_name == 'pull_request' ||
+       (github.event_name == 'push' && github.ref_type == 'tag') ||
+       (needs.plan.result == 'success' && needs.plan.outputs.action != 'skip'))
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ needs.plan.outputs.base || github.sha }}
           fetch-depth: 0
           persist-credentials: false
+
+      - name: Download version commit
+        if: needs.plan.outputs.action == 'prepare'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: nightly-candidate
+          path: ${{ runner.temp }}
+
+      - name: Check out the exact version commit
+        if: needs.plan.outputs.action == 'prepare'
+        env:
+          CANDIDATE: ${{ needs.plan.outputs.candidate }}
+          BASE: ${{ needs.plan.outputs.base }}
+        run: |
+          git fetch --no-tags "$RUNNER_TEMP/nightly-candidate.bundle" HEAD
+          test "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE"
+          test "$(git rev-parse "$CANDIDATE^")" = "$BASE"
+          git switch --detach "$CANDIDATE"
 
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
@@ -40,6 +136,9 @@ jobs:
         run: |
           corepack enable
           pnpm install --frozen-lockfile
+
+      - name: Test release planning
+        run: node --test scripts/plan-nightly-release.test.mjs
 
       - name: Audit npm packages
         run: |
@@ -84,9 +183,15 @@ jobs:
           done
 
   release:
-    if: github.event_name == 'push' && github.ref_type == 'tag'
-    needs: verify
+    needs: [plan, verify]
+    if: >-
+      !cancelled() && needs.verify.result == 'success' &&
+      ((github.event_name == 'push' && github.ref_type == 'tag') ||
+       (needs.plan.result == 'success' && needs.plan.outputs.action != 'skip' &&
+        (github.event_name == 'schedule' || inputs.publish)))
     runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ needs.plan.outputs.tag || github.ref_name }}
     permissions:
       contents: write
       packages: write
@@ -94,8 +199,27 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ needs.plan.outputs.base || github.sha }}
           fetch-depth: 0
           persist-credentials: false
+
+      - name: Download version commit
+        if: needs.plan.outputs.action == 'prepare'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: nightly-candidate
+          path: ${{ runner.temp }}
+
+      - name: Check out the exact version commit
+        if: needs.plan.outputs.action == 'prepare'
+        env:
+          CANDIDATE: ${{ needs.plan.outputs.candidate }}
+          BASE: ${{ needs.plan.outputs.base }}
+        run: |
+          git fetch --no-tags "$RUNNER_TEMP/nightly-candidate.bundle" HEAD
+          test "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE"
+          test "$(git rev-parse "$CANDIDATE^")" = "$BASE"
+          git switch --detach "$CANDIDATE"
 
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
@@ -110,27 +234,65 @@ jobs:
           package-manager-cache: false
 
       - name: Verify release version
-        run: test "$GITHUB_REF_NAME" = "$(node -p '"v" + require("./package.json").version')"
+        env:
+          ACTION: ${{ needs.plan.outputs.action }}
+        run: |
+          test "$RELEASE_TAG" = "$(node -p '"v" + require("./package.json").version')"
+          if [[ "$ACTION" != prepare ]]; then
+            test "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")" = "$(git rev-parse HEAD)"
+          fi
+
+      - name: Check that the release is unpublished
+        id: publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          published=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --paginate \
+            --jq '.[] | select(.draft == false) | .tag_name')
+          if grep -Fqx -- "$RELEASE_TAG" <<< "$published"; then
+            echo "Release $RELEASE_TAG is already published."
+            echo 'publish=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'publish=true' >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Set up QEMU
+        if: steps.publication.outputs.publish == 'true'
         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
 
       - name: Set up Docker Buildx
+        if: steps.publication.outputs.publish == 'true'
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
       - name: Install dependencies
+        if: steps.publication.outputs.publish == 'true'
         run: |
           corepack enable
           pnpm install --frozen-lockfile
 
       - name: Login to GitHub Container Registry
+        if: steps.publication.outputs.publish == 'true'
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Push the tested version commit and tag
+        if: steps.publication.outputs.publish == 'true' && needs.plan.outputs.action == 'prepare'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ needs.plan.outputs.base }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git tag -a "$RELEASE_TAG" -m "MNLRNotify nightly release from $BASE"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push --atomic \
+            "--force-with-lease=refs/heads/main:$BASE" origin \
+            HEAD:refs/heads/main "refs/tags/$RELEASE_TAG"
+
       - name: Run GoReleaser
+        if: steps.publication.outputs.publish == 'true'
         uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
           version: ${{ env.GORELEASER_VERSION }}
@@ -140,3 +302,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DOCKER_REGISTRY: ghcr.io
           GITHUB_REPOSITORY: ${{ github.repository }}
+
+      - name: Publish the completed draft
+        if: steps.publication.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release edit "$RELEASE_TAG" --draft=false --latest
