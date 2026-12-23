@@ -58,7 +58,7 @@
   },
   "pnpm": {
     "overrides": {
-      "@rollup/plugin-terser>serialize-javascript": "7.1.5",
+      "@rollup/plugin-terser>serialize-javascript": "7.1.6",
       "@rollup/plugin-terser>terser": "5.51.4",
       "@vue/language-core>minimatch": "11.0.13",
       "baseline-browser-mapping@2": "2.11.44",
