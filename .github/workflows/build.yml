@@ -300,6 +300,7 @@ jobs:
           workdir: backend
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GORELEASER_CURRENT_TAG: ${{ env.RELEASE_TAG }}
           DOCKER_REGISTRY: ghcr.io
           GITHUB_REPOSITORY: ${{ github.repository }}
 
