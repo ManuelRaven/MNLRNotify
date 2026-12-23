@@ -1,11 +1,38 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "prHourlyLimit": 20,
-  "ignoreTests": true,
+  "ignoreTests": false,
   "packageRules": [
     {
-      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "matchUpdateTypes": [
+        "patch"
+      ],
       "automerge": true
+    },
+    {
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "matchCurrentVersion": "/^v?[1-9][0-9]*(?:\\.|$)/",
+      "automerge": true
+    },
+    {
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "Keep the Monaco release that carries the local DOMPurify patch",
+      "matchPackageNames": [
+        "monaco-editor"
+      ],
+      "allowedVersions": "0.57.0"
     }
-  ]
+  ],
+  "automerge": false,
+  "automergeType": "pr",
+  "platformAutomerge": false,
+  "internalChecksAsSuccess": false,
+  "separateMinorPatch": true
 }
