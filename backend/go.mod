@@ -9,7 +9,7 @@ require (
 	ganigeorgiev.com/pocketbase/pocketbase v0.43.1
 	github.com/SherClockHolmes/webpush-go v1.4.0
 	github.com/containrrr/shoutrrr v0.8.0
-	github.com/dop251/goja v0.0.0-20261223170002-9bf72d1ec554
+	github.com/dop251/goja v0.0.0-20261224144934-61795315d335
 	golang.org/x/exp v0.0.0-20261221221335-b60be12c2001
 )
 
