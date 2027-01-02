@@ -9,7 +9,7 @@ require (
 	ganigeorgiev.com/pocketbase/pocketbase v0.43.1
 	github.com/SherClockHolmes/webpush-go v1.4.0
 	github.com/containrrr/shoutrrr v0.8.0
-	github.com/dop251/goja v0.0.0-20261223170002-9bf72d1ec554
+	github.com/dop251/goja v0.0.0-20270101231914-ac483033daac
 	golang.org/x/exp v0.0.0-20261221221335-b60be12c2001
 )
 
@@ -18,7 +18,7 @@ require (
 	ganigeorgiev.com/pocketbase/ozzo-validation/v4 v4.4.1 // indirect
 	github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2 // indirect
 	github.com/disintegration/imaging v1.6.2 // indirect
-	github.com/dlclark/regexp2/v2 v2.11.0 // indirect
+	github.com/dlclark/regexp2/v2 v2.19.0 // indirect
 	github.com/domodwyer/mailyak/v3 v3.6.2 // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect
 	github.com/fatih/color v1.19.0 // indirect
